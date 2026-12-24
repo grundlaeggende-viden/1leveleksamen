@@ -1,5 +1,5 @@
 /* Gemmer appen på telefonen, så den virker uden internet */
-const NAVN="level1-ecaf6dd1",FILER=["./","manifest.webmanifest","ikon-180.png","ikon-192.png","ikon-512.png"],SKRIFT="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700&family=Scheherazade+New:wght@500;700&display=swap";
+const NAVN="level1-93704e82",FILER=["./","manifest.webmanifest","ikon-180.png","ikon-192.png","ikon-512.png"],SKRIFT="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700&family=Scheherazade+New:wght@500;700&display=swap";
 const skrift=async c=>{const r=await fetch(SKRIFT,{mode:"cors"});if(!r.ok)return;const css=await r.clone().text();await c.put(SKRIFT,r);
  await Promise.allSettled([...new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)"']+/g)||[])].map(u=>c.add(new Request(u,{mode:"cors"}))))};
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(NAVN);await c.addAll(FILER.map(f=>new Request(f,{cache:"reload"})));await skrift(c).catch(()=>{});await self.skipWaiting()})()));
